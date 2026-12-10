@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sola-study-bible"
+version = "0.1.0"
+description = "A desktop Bible study application for MyBible modules"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "GPL-3.0-only"
+license-files = ["LICENSE"]
+authors = [
+  { name = "Sola Study Bible contributors" },
+]
+keywords = ["bible", "mybible", "pyqt6", "desktop"]
+dependencies = [
+  "PyQt6>=6.5",
+  "markdown>=3.5",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "pytest-qt>=4.4",
+  "ruff>=0.6",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+sola_study_bible = [
+  "resources/icons/light/*.svg",
+  "resources/icons/dark/*.svg",
+  "resources/icons/manifest.json",
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100

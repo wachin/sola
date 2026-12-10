@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="#2D3A52" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <title>Module</title>
+<path d="M12 3.5l8 4.5v8l-8 4.5-8-4.5v-8z" fill="#2D3A52" fill-opacity="0.14"/>
+  <path d="M4 8l8 4.5L20 8M12 12.5v8"/>
+</svg>

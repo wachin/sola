@@ -70,7 +70,7 @@ QSplitter(Qt.Vertical)                     outer splitter: top row / bottom row
 - All four panes are resizable in both axes: the outer splitter changes row heights, and each nested splitter changes column widths.
 - Handles are at least 12 px wide, with a visible hover and drag state. Panes have practical minimum sizes (about 320 px wide and 220 px high) so content never collapses to an unusable strip.
 - Splitter sizes and the last selected modules are persisted and restored. A reset-layout command lives in a pane overflow menu, not a menu bar.
-- The top-right pane header hosts the minimize, maximize/restore, and close controls, matching the mockup at [idea/GUI-idea.png](idea/GUI-idea.png). The main window has no OS title bar by default; a native-frame fallback is available in settings for desktops where frameless windows behave poorly.
+- The top-right pane header hosts the minimize, maximize/restore, and close controls, matching the mockup at [docs/design/GUI-sola-study-bible-1360x768-with-MarkTux.svg](docs/design/GUI-sola-study-bible-1360x768-with-MarkTux.svg). The main window has no OS title bar by default; a native-frame fallback is available in settings for desktops where frameless windows behave poorly.
 - When the Commentary pane's content is collapsed, its header remains visible so the window controls never disappear.
 
 ### Pane anatomy and toolbar policy
@@ -186,8 +186,8 @@ Module link targets (`B:`, `S:`, `C:@`, and external URLs) are rewritten to thes
 
 - [x] **M0.1** Repository is initialized and contains the full GPLv3 license text at `LICENSE`.
 - [x] **M0.2** `README.md` exists with the project name and a one-line description.
-- [x] **M0.3** MyBible format documentation ([MyBible Modules Format](<resources/mybible/MyBible Modules Format.md>)), the [user guide PDF](<resources/mybible/MyBible Guidebook by DanielVanLeeuwen v2.pdf>), and supplementary help PDFs are present under `resources/mybible/`.
-- [x] **M0.4** The four-pane GUI mockup is present at `idea/GUI-idea.png` (1456 × 1064).
+- [x] **M0.3** MyBible format documentation ([MyBible Modules Format](<docs/reference/mybible/MyBible Modules Format.md>)), the [user guide PDF](<docs/reference/mybible/MyBible Guidebook by DanielVanLeeuwen v2.pdf>), and supplementary help PDFs are present under `docs/reference/mybible/`.
+- [x] **M0.4** The four-pane GUI mockup is present at `docs/design/GUI-sola-study-bible-1360x768-with-MarkTux.svg` (1360 × 768).
 - [x] **M0.5** Public sample modules are present at `public_modules/KJV1611.SQLite3` (31,102 verses, `books_all` table) and `public_modules/KJV+.SQLite3` (31,102 verses, `books` table, `strong_numbers=true`).
 - [ ] **M0.6** Write `docs/SPEC.md`: module suffixes, INFO keys, table schemas including optional-column variations, supported tags, link grammar, NF1/NF2/NF0 rules, and commentary range semantics.
 - [ ] **M0.7** Update `README.md` for Python 3.11+, PyQt6, GPLv3, the module-directory policy, setup, run, and test commands. The current badge still says Python 3.8+.
@@ -201,7 +201,7 @@ Module link targets (`B:`, `S:`, `C:@`, and external URLs) are rewritten to thes
 
 | Task(s) | How it is validated |
 | --- | --- |
-| M0.1–M0.5 | Re-run `git ls-files`, `head -n 1 LICENSE`, `file idea/GUI-idea.png`, and `sqlite3` counts for both sample modules; results match the task text. |
+| M0.1–M0.5 | Re-run `git ls-files`, `head -n 1 LICENSE`, `file docs/design/GUI-sola-study-bible-1360x768-with-MarkTux.svg`, and `sqlite3` counts for both sample modules; results match the task text. |
 | M0.6 | Review `docs/SPEC.md` against the format documentation: every module suffix, every supported tag, the link grammar, the NF rules, and the commentary range cases are present and unambiguous. |
 | M0.7 | Follow the README from a clean shell: create a venv, install, run the app entry point, and run the test command. The Python 3.11+ requirement is stated and enforced. |
 | M0.8 | `python -m pip install -e ".[dev]"` in a fresh venv; `pip check` passes; importing `PyQt6`, `markdown`, and `pytest` works. |

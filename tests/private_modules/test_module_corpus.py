@@ -39,12 +39,9 @@ def is_runtime_artifact(path: Path) -> bool:
     return (
         name.startswith("-")
         or lower == "referencedata.sqlite3"
-        or lower.endswith(".search")
-        or lower.endswith(".new")
-        or lower.endswith("-journal")
-        or lower.endswith("-wal")
-        or lower.endswith("-shm")
-        or lower.endswith(".cache.sqlite3")
+        or lower.endswith(
+            (".search", ".new", "-journal", "-wal", "-shm", ".cache.sqlite3")
+        )
     )
 
 
@@ -74,7 +71,7 @@ def discover_module_files(root: Path) -> list[Path]:
         for filename in sorted(filenames):
             path = Path(dirpath) / filename
             lower = filename.lower()
-            if not (lower.endswith(".sqlite3") or lower.endswith(".bundle.zip")):
+            if not lower.endswith((".sqlite3", ".bundle.zip")):
                 continue
             if is_runtime_artifact(path):
                 continue
@@ -89,7 +86,7 @@ def direct_module_files(root: Path) -> list[Path]:
         if not path.is_file():
             continue
         lower = path.name.lower()
-        if not (lower.endswith(".sqlite3") or lower.endswith(".bundle.zip")):
+        if not lower.endswith((".sqlite3", ".bundle.zip")):
             continue
         if is_runtime_artifact(path):
             continue
@@ -389,9 +386,11 @@ def test_modules_are_opened_read_only() -> None:
     paths = [path for path in MODULE_PATHS if module_kind(path) != "bundle"]
     if not paths:
         pytest.skip("No SQLite module available")
-    with closing(open_read_only(paths[0])) as connection:
-        with pytest.raises(sqlite3.OperationalError):
-            connection.execute("CREATE TABLE _sola_write_probe (id INTEGER)")
+    with (
+        closing(open_read_only(paths[0])) as connection,
+        pytest.raises(sqlite3.OperationalError),
+    ):
+        connection.execute("CREATE TABLE _sola_write_probe (id INTEGER)")
 
 
 def test_special_filename_uri_handling(tmp_path: Path) -> None:

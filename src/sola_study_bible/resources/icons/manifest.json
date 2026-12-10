@@ -1,0 +1,793 @@
+{
+  "name": "Sola Study Bible icon set",
+  "version": "1.7.0",
+  "description": "Modern two-color SVG icons for the Sola Study Bible desktop UI, with generated light and dark themes.",
+  "license": "GPLv3; artwork supplied for this repository",
+  "viewBox": "0 0 24 24",
+  "intrinsic_size": 32,
+  "stroke_width": 1.75,
+  "palette": {
+    "primary": "#2D3A52",
+    "accent": "#E8710A",
+    "fill_opacity": 0.14
+  },
+  "themes": {
+    "light": {
+      "dir": "light",
+      "primary": "#2D3A52",
+      "accent": "#E8710A"
+    },
+    "dark": {
+      "dir": "dark",
+      "primary": "#F2EFE6",
+      "accent": "#E8710A",
+      "background": "#1B1F27"
+    }
+  },
+  "categories": {
+    "actions": [
+      "add",
+      "brain",
+      "calendar_month",
+      "delete",
+      "download",
+      "edit",
+      "file_copy",
+      "folder",
+      "help",
+      "info",
+      "language",
+      "memorize",
+      "moon",
+      "palette_dot",
+      "pause",
+      "plan",
+      "play",
+      "refresh",
+      "schedule",
+      "settings",
+      "share",
+      "sun",
+      "swap",
+      "today",
+      "visibility",
+      "volume_up"
+    ],
+    "navigation": [
+      "arrow_back",
+      "arrow_back_dot",
+      "arrow_forward",
+      "arrow_forward_dot",
+      "check",
+      "chevron_left",
+      "chevron_right",
+      "close",
+      "expand_less",
+      "expand_more",
+      "follow",
+      "history",
+      "more_vert",
+      "remove",
+      "start_screen",
+      "window_add",
+      "window_add_active"
+    ],
+    "workspace": [
+      "bible",
+      "bible_dot",
+      "bible_star",
+      "book",
+      "bookmark",
+      "bookmark_filled",
+      "bookmark_strip_add",
+      "bookmarks_strip",
+      "bookmarks_strip_dot",
+      "commentaries",
+      "commentaries_dot",
+      "dictionary",
+      "dictionary_dot",
+      "dictionary_star",
+      "module",
+      "notes",
+      "search",
+      "search_all",
+      "search_all_dot",
+      "search_dictionary",
+      "search_strong_3",
+      "star",
+      "star_dot",
+      "star_filled",
+      "star_filled_dot"
+    ],
+    "notes": [
+      "clear_format",
+      "code",
+      "format_bold",
+      "format_color_text",
+      "format_italic",
+      "format_list_bulleted",
+      "format_list_numbered",
+      "format_underlined",
+      "heading",
+      "redo",
+      "save",
+      "spellcheck",
+      "strikethrough",
+      "subheading",
+      "subscript",
+      "superscript",
+      "undo"
+    ],
+    "study": [
+      "cross_reference",
+      "font_decrease",
+      "font_increase",
+      "font_size",
+      "footnote",
+      "link",
+      "paragraph",
+      "quote",
+      "strongs"
+    ]
+  },
+  "icons": [
+    {
+      "name": "add",
+      "title": "Add",
+      "category": "actions",
+      "file": "light/add.svg",
+      "dark_file": "dark/add.svg"
+    },
+    {
+      "name": "arrow_back",
+      "title": "Arrow Back",
+      "category": "navigation",
+      "file": "light/arrow_back.svg",
+      "dark_file": "dark/arrow_back.svg"
+    },
+    {
+      "name": "arrow_back_dot",
+      "title": "Back (long-press)",
+      "category": "navigation",
+      "file": "light/arrow_back_dot.svg",
+      "dark_file": "dark/arrow_back_dot.svg"
+    },
+    {
+      "name": "arrow_forward",
+      "title": "Arrow Forward",
+      "category": "navigation",
+      "file": "light/arrow_forward.svg",
+      "dark_file": "dark/arrow_forward.svg"
+    },
+    {
+      "name": "arrow_forward_dot",
+      "title": "Forward (long-press)",
+      "category": "navigation",
+      "file": "light/arrow_forward_dot.svg",
+      "dark_file": "dark/arrow_forward_dot.svg"
+    },
+    {
+      "name": "bible",
+      "title": "Bible",
+      "category": "workspace",
+      "file": "light/bible.svg",
+      "dark_file": "dark/bible.svg"
+    },
+    {
+      "name": "bible_dot",
+      "title": "Bible Dot",
+      "category": "workspace",
+      "file": "light/bible_dot.svg",
+      "dark_file": "dark/bible_dot.svg"
+    },
+    {
+      "name": "bible_star",
+      "title": "Bible Star",
+      "category": "workspace",
+      "file": "light/bible_star.svg",
+      "dark_file": "dark/bible_star.svg"
+    },
+    {
+      "name": "book",
+      "title": "Book",
+      "category": "workspace",
+      "file": "light/book.svg",
+      "dark_file": "dark/book.svg"
+    },
+    {
+      "name": "bookmark",
+      "title": "Bookmark",
+      "category": "workspace",
+      "file": "light/bookmark.svg",
+      "dark_file": "dark/bookmark.svg"
+    },
+    {
+      "name": "bookmark_filled",
+      "title": "Bookmark Filled",
+      "category": "workspace",
+      "file": "light/bookmark_filled.svg",
+      "dark_file": "dark/bookmark_filled.svg"
+    },
+    {
+      "name": "bookmark_strip_add",
+      "title": "Bookmark Strip Add",
+      "category": "workspace",
+      "file": "light/bookmark_strip_add.svg",
+      "dark_file": "dark/bookmark_strip_add.svg"
+    },
+    {
+      "name": "bookmarks_strip",
+      "title": "Bookmarks Strip",
+      "category": "workspace",
+      "file": "light/bookmarks_strip.svg",
+      "dark_file": "dark/bookmarks_strip.svg"
+    },
+    {
+      "name": "bookmarks_strip_dot",
+      "title": "Bookmarks Strip Dot",
+      "category": "workspace",
+      "file": "light/bookmarks_strip_dot.svg",
+      "dark_file": "dark/bookmarks_strip_dot.svg"
+    },
+    {
+      "name": "brain",
+      "title": "Brain",
+      "category": "actions",
+      "file": "light/brain.svg",
+      "dark_file": "dark/brain.svg"
+    },
+    {
+      "name": "calendar_month",
+      "title": "Calendar Month",
+      "category": "actions",
+      "file": "light/calendar_month.svg",
+      "dark_file": "dark/calendar_month.svg"
+    },
+    {
+      "name": "check",
+      "title": "Check",
+      "category": "navigation",
+      "file": "light/check.svg",
+      "dark_file": "dark/check.svg"
+    },
+    {
+      "name": "chevron_left",
+      "title": "Chevron Left",
+      "category": "navigation",
+      "file": "light/chevron_left.svg",
+      "dark_file": "dark/chevron_left.svg"
+    },
+    {
+      "name": "chevron_right",
+      "title": "Chevron Right",
+      "category": "navigation",
+      "file": "light/chevron_right.svg",
+      "dark_file": "dark/chevron_right.svg"
+    },
+    {
+      "name": "clear_format",
+      "title": "Clear Format",
+      "category": "notes",
+      "file": "light/clear_format.svg",
+      "dark_file": "dark/clear_format.svg"
+    },
+    {
+      "name": "close",
+      "title": "Close",
+      "category": "navigation",
+      "file": "light/close.svg",
+      "dark_file": "dark/close.svg"
+    },
+    {
+      "name": "code",
+      "title": "Code",
+      "category": "notes",
+      "file": "light/code.svg",
+      "dark_file": "dark/code.svg"
+    },
+    {
+      "name": "commentaries",
+      "title": "Commentaries",
+      "category": "workspace",
+      "file": "light/commentaries.svg",
+      "dark_file": "dark/commentaries.svg"
+    },
+    {
+      "name": "commentaries_dot",
+      "title": "Commentaries Dot",
+      "category": "workspace",
+      "file": "light/commentaries_dot.svg",
+      "dark_file": "dark/commentaries_dot.svg"
+    },
+    {
+      "name": "cross_reference",
+      "title": "Cross Reference",
+      "category": "study",
+      "file": "light/cross_reference.svg",
+      "dark_file": "dark/cross_reference.svg"
+    },
+    {
+      "name": "delete",
+      "title": "Delete",
+      "category": "actions",
+      "file": "light/delete.svg",
+      "dark_file": "dark/delete.svg"
+    },
+    {
+      "name": "dictionary",
+      "title": "Dictionary",
+      "category": "workspace",
+      "file": "light/dictionary.svg",
+      "dark_file": "dark/dictionary.svg"
+    },
+    {
+      "name": "dictionary_dot",
+      "title": "Dictionary Dot",
+      "category": "workspace",
+      "file": "light/dictionary_dot.svg",
+      "dark_file": "dark/dictionary_dot.svg"
+    },
+    {
+      "name": "dictionary_star",
+      "title": "Dictionary Star",
+      "category": "workspace",
+      "file": "light/dictionary_star.svg",
+      "dark_file": "dark/dictionary_star.svg"
+    },
+    {
+      "name": "download",
+      "title": "Download",
+      "category": "actions",
+      "file": "light/download.svg",
+      "dark_file": "dark/download.svg"
+    },
+    {
+      "name": "edit",
+      "title": "Edit",
+      "category": "actions",
+      "file": "light/edit.svg",
+      "dark_file": "dark/edit.svg"
+    },
+    {
+      "name": "expand_less",
+      "title": "Expand Less",
+      "category": "navigation",
+      "file": "light/expand_less.svg",
+      "dark_file": "dark/expand_less.svg"
+    },
+    {
+      "name": "expand_more",
+      "title": "Expand More",
+      "category": "navigation",
+      "file": "light/expand_more.svg",
+      "dark_file": "dark/expand_more.svg"
+    },
+    {
+      "name": "file_copy",
+      "title": "File Copy",
+      "category": "actions",
+      "file": "light/file_copy.svg",
+      "dark_file": "dark/file_copy.svg"
+    },
+    {
+      "name": "folder",
+      "title": "Folder",
+      "category": "actions",
+      "file": "light/folder.svg",
+      "dark_file": "dark/folder.svg"
+    },
+    {
+      "name": "follow",
+      "title": "Follow",
+      "category": "navigation",
+      "file": "light/follow.svg",
+      "dark_file": "dark/follow.svg"
+    },
+    {
+      "name": "font_decrease",
+      "title": "Font Decrease",
+      "category": "study",
+      "file": "light/font_decrease.svg",
+      "dark_file": "dark/font_decrease.svg"
+    },
+    {
+      "name": "font_increase",
+      "title": "Font Increase",
+      "category": "study",
+      "file": "light/font_increase.svg",
+      "dark_file": "dark/font_increase.svg"
+    },
+    {
+      "name": "font_size",
+      "title": "Font Size",
+      "category": "study",
+      "file": "light/font_size.svg",
+      "dark_file": "dark/font_size.svg"
+    },
+    {
+      "name": "footnote",
+      "title": "Footnote",
+      "category": "study",
+      "file": "light/footnote.svg",
+      "dark_file": "dark/footnote.svg"
+    },
+    {
+      "name": "format_bold",
+      "title": "Format Bold",
+      "category": "notes",
+      "file": "light/format_bold.svg",
+      "dark_file": "dark/format_bold.svg"
+    },
+    {
+      "name": "format_color_text",
+      "title": "Format Color Text",
+      "category": "notes",
+      "file": "light/format_color_text.svg",
+      "dark_file": "dark/format_color_text.svg"
+    },
+    {
+      "name": "format_italic",
+      "title": "Format Italic",
+      "category": "notes",
+      "file": "light/format_italic.svg",
+      "dark_file": "dark/format_italic.svg"
+    },
+    {
+      "name": "format_list_bulleted",
+      "title": "Format List Bulleted",
+      "category": "notes",
+      "file": "light/format_list_bulleted.svg",
+      "dark_file": "dark/format_list_bulleted.svg"
+    },
+    {
+      "name": "format_list_numbered",
+      "title": "Format List Numbered",
+      "category": "notes",
+      "file": "light/format_list_numbered.svg",
+      "dark_file": "dark/format_list_numbered.svg"
+    },
+    {
+      "name": "format_underlined",
+      "title": "Format Underlined",
+      "category": "notes",
+      "file": "light/format_underlined.svg",
+      "dark_file": "dark/format_underlined.svg"
+    },
+    {
+      "name": "heading",
+      "title": "Heading",
+      "category": "notes",
+      "file": "light/heading.svg",
+      "dark_file": "dark/heading.svg"
+    },
+    {
+      "name": "help",
+      "title": "Help",
+      "category": "actions",
+      "file": "light/help.svg",
+      "dark_file": "dark/help.svg"
+    },
+    {
+      "name": "history",
+      "title": "History",
+      "category": "navigation",
+      "file": "light/history.svg",
+      "dark_file": "dark/history.svg"
+    },
+    {
+      "name": "info",
+      "title": "Info",
+      "category": "actions",
+      "file": "light/info.svg",
+      "dark_file": "dark/info.svg"
+    },
+    {
+      "name": "language",
+      "title": "Language",
+      "category": "actions",
+      "file": "light/language.svg",
+      "dark_file": "dark/language.svg"
+    },
+    {
+      "name": "link",
+      "title": "Link",
+      "category": "study",
+      "file": "light/link.svg",
+      "dark_file": "dark/link.svg"
+    },
+    {
+      "name": "memorize",
+      "title": "Memorize",
+      "category": "actions",
+      "file": "light/memorize.svg",
+      "dark_file": "dark/memorize.svg"
+    },
+    {
+      "name": "module",
+      "title": "Module",
+      "category": "workspace",
+      "file": "light/module.svg",
+      "dark_file": "dark/module.svg"
+    },
+    {
+      "name": "moon",
+      "title": "Moon",
+      "category": "actions",
+      "file": "light/moon.svg",
+      "dark_file": "dark/moon.svg"
+    },
+    {
+      "name": "more_vert",
+      "title": "More Vert",
+      "category": "navigation",
+      "file": "light/more_vert.svg",
+      "dark_file": "dark/more_vert.svg"
+    },
+    {
+      "name": "notes",
+      "title": "Notes",
+      "category": "workspace",
+      "file": "light/notes.svg",
+      "dark_file": "dark/notes.svg"
+    },
+    {
+      "name": "palette_dot",
+      "title": "Palette Dot",
+      "category": "actions",
+      "file": "light/palette_dot.svg",
+      "dark_file": "dark/palette_dot.svg"
+    },
+    {
+      "name": "paragraph",
+      "title": "Paragraph",
+      "category": "study",
+      "file": "light/paragraph.svg",
+      "dark_file": "dark/paragraph.svg"
+    },
+    {
+      "name": "pause",
+      "title": "Pause",
+      "category": "actions",
+      "file": "light/pause.svg",
+      "dark_file": "dark/pause.svg"
+    },
+    {
+      "name": "plan",
+      "title": "Plan",
+      "category": "actions",
+      "file": "light/plan.svg",
+      "dark_file": "dark/plan.svg"
+    },
+    {
+      "name": "play",
+      "title": "Play",
+      "category": "actions",
+      "file": "light/play.svg",
+      "dark_file": "dark/play.svg"
+    },
+    {
+      "name": "quote",
+      "title": "Quote",
+      "category": "study",
+      "file": "light/quote.svg",
+      "dark_file": "dark/quote.svg"
+    },
+    {
+      "name": "redo",
+      "title": "Redo",
+      "category": "notes",
+      "file": "light/redo.svg",
+      "dark_file": "dark/redo.svg"
+    },
+    {
+      "name": "refresh",
+      "title": "Refresh",
+      "category": "actions",
+      "file": "light/refresh.svg",
+      "dark_file": "dark/refresh.svg"
+    },
+    {
+      "name": "remove",
+      "title": "Remove",
+      "category": "navigation",
+      "file": "light/remove.svg",
+      "dark_file": "dark/remove.svg"
+    },
+    {
+      "name": "save",
+      "title": "Save",
+      "category": "notes",
+      "file": "light/save.svg",
+      "dark_file": "dark/save.svg"
+    },
+    {
+      "name": "schedule",
+      "title": "Schedule",
+      "category": "actions",
+      "file": "light/schedule.svg",
+      "dark_file": "dark/schedule.svg"
+    },
+    {
+      "name": "search",
+      "title": "Search",
+      "category": "workspace",
+      "file": "light/search.svg",
+      "dark_file": "dark/search.svg"
+    },
+    {
+      "name": "search_all",
+      "title": "Search All",
+      "category": "workspace",
+      "file": "light/search_all.svg",
+      "dark_file": "dark/search_all.svg"
+    },
+    {
+      "name": "search_all_dot",
+      "title": "Search All Dot",
+      "category": "workspace",
+      "file": "light/search_all_dot.svg",
+      "dark_file": "dark/search_all_dot.svg"
+    },
+    {
+      "name": "search_dictionary",
+      "title": "Search Dictionary",
+      "category": "workspace",
+      "file": "light/search_dictionary.svg",
+      "dark_file": "dark/search_dictionary.svg"
+    },
+    {
+      "name": "search_strong_3",
+      "title": "Search Strong 3",
+      "category": "workspace",
+      "file": "light/search_strong_3.svg",
+      "dark_file": "dark/search_strong_3.svg"
+    },
+    {
+      "name": "settings",
+      "title": "Settings",
+      "category": "actions",
+      "file": "light/settings.svg",
+      "dark_file": "dark/settings.svg"
+    },
+    {
+      "name": "share",
+      "title": "Share",
+      "category": "actions",
+      "file": "light/share.svg",
+      "dark_file": "dark/share.svg"
+    },
+    {
+      "name": "spellcheck",
+      "title": "Spellcheck",
+      "category": "notes",
+      "file": "light/spellcheck.svg",
+      "dark_file": "dark/spellcheck.svg"
+    },
+    {
+      "name": "star",
+      "title": "Star",
+      "category": "workspace",
+      "file": "light/star.svg",
+      "dark_file": "dark/star.svg"
+    },
+    {
+      "name": "star_dot",
+      "title": "Star Dot",
+      "category": "workspace",
+      "file": "light/star_dot.svg",
+      "dark_file": "dark/star_dot.svg"
+    },
+    {
+      "name": "star_filled",
+      "title": "Star Filled",
+      "category": "workspace",
+      "file": "light/star_filled.svg",
+      "dark_file": "dark/star_filled.svg"
+    },
+    {
+      "name": "star_filled_dot",
+      "title": "Star Filled Dot",
+      "category": "workspace",
+      "file": "light/star_filled_dot.svg",
+      "dark_file": "dark/star_filled_dot.svg"
+    },
+    {
+      "name": "start_screen",
+      "title": "Start Screen",
+      "category": "navigation",
+      "file": "light/start_screen.svg",
+      "dark_file": "dark/start_screen.svg"
+    },
+    {
+      "name": "strikethrough",
+      "title": "Strikethrough",
+      "category": "notes",
+      "file": "light/strikethrough.svg",
+      "dark_file": "dark/strikethrough.svg"
+    },
+    {
+      "name": "strongs",
+      "title": "Strongs",
+      "category": "study",
+      "file": "light/strongs.svg",
+      "dark_file": "dark/strongs.svg"
+    },
+    {
+      "name": "subheading",
+      "title": "Subheading",
+      "category": "notes",
+      "file": "light/subheading.svg",
+      "dark_file": "dark/subheading.svg"
+    },
+    {
+      "name": "subscript",
+      "title": "Subscript",
+      "category": "notes",
+      "file": "light/subscript.svg",
+      "dark_file": "dark/subscript.svg"
+    },
+    {
+      "name": "sun",
+      "title": "Sun",
+      "category": "actions",
+      "file": "light/sun.svg",
+      "dark_file": "dark/sun.svg"
+    },
+    {
+      "name": "superscript",
+      "title": "Superscript",
+      "category": "notes",
+      "file": "light/superscript.svg",
+      "dark_file": "dark/superscript.svg"
+    },
+    {
+      "name": "swap",
+      "title": "Swap",
+      "category": "actions",
+      "file": "light/swap.svg",
+      "dark_file": "dark/swap.svg"
+    },
+    {
+      "name": "today",
+      "title": "Today",
+      "category": "actions",
+      "file": "light/today.svg",
+      "dark_file": "dark/today.svg"
+    },
+    {
+      "name": "undo",
+      "title": "Undo",
+      "category": "notes",
+      "file": "light/undo.svg",
+      "dark_file": "dark/undo.svg"
+    },
+    {
+      "name": "visibility",
+      "title": "Visibility",
+      "category": "actions",
+      "file": "light/visibility.svg",
+      "dark_file": "dark/visibility.svg"
+    },
+    {
+      "name": "volume_up",
+      "title": "Volume Up",
+      "category": "actions",
+      "file": "light/volume_up.svg",
+      "dark_file": "dark/volume_up.svg"
+    },
+    {
+      "name": "window_add",
+      "title": "New Bible window",
+      "category": "navigation",
+      "file": "light/window_add.svg",
+      "dark_file": "dark/window_add.svg"
+    },
+    {
+      "name": "window_add_active",
+      "title": "New Bible window (active)",
+      "category": "navigation",
+      "file": "light/window_add_active.svg",
+      "dark_file": "dark/window_add_active.svg"
+    }
+  ]
+}

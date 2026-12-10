@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="#F2EFE6" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <title>Heading</title>
+<path d="M5 5.5v13M12 5.5v13M5 12h7"/>
+  <path d="M15.5 9l2-1.5v10M15.5 17.5h4"/>
+</svg>
