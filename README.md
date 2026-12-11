@@ -65,7 +65,8 @@ new format.
 - [x] Bible books, chapters, verse ranges, counts, and lookups.
 - [x] Safe handling of `books_all` and `books` schema variants.
 - [x] 94 original SVG icons with light and dark themes.
-- [x] 149 tests and a clean `ruff` run, with CI on Windows, macOS, and Linux.
+- [x] Module-derived book-name index, English/Russian verse numbering, and Unicode search keys.
+- [x] 217 tests and a clean `ruff` run, with CI on Windows, macOS, and Linux.
 
 ### Next
 
@@ -172,6 +173,7 @@ those tags is the next layer.
 ```text
 src/sola/
 ├── data/                  # MyBible SQLite access; no Qt imports
+├── reference/             # Book names, verse numbering, search keys
 ├── render/                # Verse-tag and HTML rendering (next)
 ├── services/              # Navigation, lookup, notes, settings (next)
 ├── storage/               # Application database and migrations (next)
@@ -185,7 +187,10 @@ tools/                     # Maintenance scripts
 
 The runtime icons are package data, not repository-relative assets. The design
 notes, screenshots, and MyBible reference material live under [`docs/`](docs).
-See [docs/PROJECT_STRUCTURE.md](docs/PROJECT_STRUCTURE.md) for the full target
+Reference data is built from installed modules and compact public
+versification rules; MyBible's `ReferenceData.SQLite3` is not shipped. See
+[docs/REFERENCE_DATA.md](docs/REFERENCE_DATA.md) and
+[docs/PROJECT_STRUCTURE.md](docs/PROJECT_STRUCTURE.md) for the full target
 layout.
 
 ## Design language
@@ -232,6 +237,7 @@ application; its custom icons are not redistributed here. See
 ## Documentation
 
 - [Why Sola Study Bible?](docs/why-sola/WHY_SOLA.md)
+- [Reference data](docs/REFERENCE_DATA.md)
 - [Project structure](docs/PROJECT_STRUCTURE.md)
 - [Roadmap](ROADMAP.md)
 - [Asset provenance](docs/ASSETS.md)

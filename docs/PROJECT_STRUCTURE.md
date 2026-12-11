@@ -23,6 +23,10 @@ sola/
 │       │   ├── commentary.py
 │       │   ├── plan.py
 │       │   └── normalization.py
+│       ├── reference/               # book names, versification, search keys
+│       │   ├── books.py
+│       │   ├── numbering.py
+│       │   └── search.py
 │       ├── render/                  # pure tag/HTML rendering; no Qt imports
 │       │   ├── verse_tags.py
 │       │   ├── html.py
@@ -96,6 +100,10 @@ sola/
 - `src/sola/resources/` is **package data**. The light and dark SVG
   sets ship with the application; they are not loaded from a repository-relative
   `resources/` directory at runtime.
+- `src/sola/reference/` is the independent reference layer. Book names come
+  from installed modules plus a canonical English fallback; the English/Russian
+  numbering map is a compact rule set. MyBible's `ReferenceData.SQLite3` is
+  neither shipped nor copied.
 - `docs/` contains previews, screenshots, design material, and reference PDFs.
   These are not runtime dependencies.
 - `tools/` contains maintenance scripts such as the icon generator. They are not
@@ -139,6 +147,20 @@ sola = [
 ]
 ```
 
+## Reference data
+
+MyBible ships a small `ReferenceData.SQLite3` asset with localized book
+names, English/Russian verse-numbering rows, and a legacy search probe. Sola
+does not redistribute it. The replacement lives in `src/sola/reference/`:
+
+- `books.py` builds a normalized book-name index from installed Bible modules
+  plus a canonical English fallback.
+- `numbering.py` maps Job, Psalms, Song of Solomon, and Daniel between English
+  and Russian verse numbering.
+- `search.py` provides Unicode-aware case folding for search.
+
+See [REFERENCE_DATA.md](REFERENCE_DATA.md) for the design and provenance.
+
 ## Migration status
 
 Done:
@@ -155,6 +177,8 @@ Done:
 - `pyproject.toml` added with Python 3.11+, PyQt6, Markdown, package data, and dev dependencies.
 - First data-layer slice added: module discovery, INFO parsing, read-only Bible access,
   and tests under `tests/data/`.
+- Independent reference layer added under `src/sola/reference/` with tests under
+  `tests/reference/`.
 
 Still to migrate or create:
 
