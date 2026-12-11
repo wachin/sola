@@ -48,8 +48,17 @@ CMakeLists.txt.user*
 # xemacs temporary files
 *.flc
 
-# Vim temporary files
-.*.swp
+# Editor and OS temporary files
+*.kate-swp
+*.swp
+*.swo
+*.tmp
+*.temp
+*.part
+*.crdownload
+.~lock.*#
+.fuse_hidden*
+.nfs*
 
 # Visual Studio generated files
 *.ib_pdb_index
