@@ -86,6 +86,27 @@ contains_text("Тестовая строка с Именем", "именем")  
 contains_text("Die Straße", "STRASSE")               # True
 ```
 
+## Public APK availability
+
+MyBible publishes its Android APKs publicly at:
+
+<https://mybible.zone/android/download/>
+
+For example, the "With pre-installed Ukrainian and Russian modules" build used
+for this research is available as `MyBible-5.8.7-uk-ru-pack`:
+
+<https://dl.dropbox.com/scl/fi/ehihl7qv97qvegvol9stk/MyBible-5.8.7-uk-ru-pack.apk?rlkey=3wdb8f73124xtir80q1wgf4x0>
+
+On Linux, right-click the downloaded `.apk` and choose **Extract here**. The
+reference database is inside at:
+
+```text
+MyBible-5.8.7-uk-ru-pack/assets/data/ReferenceData.SQLite3
+```
+
+This is for interoperability research only. Sola does not ship, copy, or
+redistribute that file.
+
 ## Data provenance
 
 - No MyBible database file, SQL row dump, or source code is included.
