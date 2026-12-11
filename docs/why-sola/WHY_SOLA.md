@@ -4,7 +4,7 @@
 
 The following explains why "Sola Study Bible" exists. 
 
-MyBible is an Android app that includes many Bible modules, commentaries, and dictionaries in SQLite3 format; however, it lacks a Windows version, which is why I am developing one. 
+MyBible is an Android app that includes many Bible modules, commentaries, and dictionaries in SQLite3 format; however, it does not have a native desktop version for Windows, macOS, or Linux, which is why I am building one.
 
 The MyBible app consists of three main sections:
 
@@ -12,7 +12,7 @@ The MyBible app consists of three main sections:
 - Dictionaries
 - Commentaries
 
-I am currently designing a computer interface that incorporates these three components
+I am currently designing a desktop interface for Windows, macOS, and Linux that incorporates these three components
 
 # How to use MyBible on your phone
 

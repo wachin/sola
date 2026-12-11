@@ -6,8 +6,8 @@ Modern two-color SVG icons for Sola Study Bible, with generated light and dark t
 
 This is the maintainer's modern replacement for the earlier generated set. It contains **94 icons** in two themes:
 
-- `src/sola_study_bible/resources/icons/light/` — light theme: dark blue `#2D3A52` + orange `#E8710A`.
-- `src/sola_study_bible/resources/icons/dark/` — dark theme: warm off-white `#F2EFE6` + the same orange `#E8710A`.
+- `src/sola/resources/icons/light/` — light theme: dark blue `#2D3A52` + orange `#E8710A`.
+- `src/sola/resources/icons/dark/` — dark theme: warm off-white `#F2EFE6` + the same orange `#E8710A`.
 
 The dark set is generated from the light set by replacing only the primary color. The orange accent and all artwork geometry stay identical.
 
@@ -23,8 +23,8 @@ The dark set is generated from the light set by replacing only the primary color
 
 | Theme | Directory | Primary | Accent | Preview |
 | --- | --- | --- | --- | --- |
-| Light | [`light/`](../../../src/sola_study_bible/resources/icons/light) | `#2D3A52` | `#E8710A` | [`contact-sheet.png`](contact-sheet.png) |
-| Dark | [`dark/`](../../../src/sola_study_bible/resources/icons/dark) | `#F2EFE6` | `#E8710A` | [`contact-sheet-dark.png`](contact-sheet-dark.png) |
+| Light | [`light/`](../../../src/sola/resources/icons/light) | `#2D3A52` | `#E8710A` | [`contact-sheet.png`](contact-sheet.png) |
+| Dark | [`dark/`](../../../src/sola/resources/icons/dark) | `#F2EFE6` | `#E8710A` | [`contact-sheet-dark.png`](contact-sheet-dark.png) |
 
 The dark preview uses a dark blue-gray background `#1B1F27`; the SVG files themselves are transparent. The off-white is intentionally not pure white: it reduces glare and keeps the warm, paper-like feel of the interface.
 
@@ -53,9 +53,9 @@ The icons do **not** use `currentColor`. Each theme carries fixed colors. This m
 
 | Path | Purpose |
 | --- | --- |
-| [`light/`](../../../src/sola_study_bible/resources/icons/light) | 94 light-theme SVG icons |
-| [`dark/`](../../../src/sola_study_bible/resources/icons/dark) | 94 generated dark-theme SVG icons |
-| [`manifest.json`](../../../src/sola_study_bible/resources/icons/manifest.json) | Names, categories, theme directories, palettes, intrinsic size |
+| [`light/`](../../../src/sola/resources/icons/light) | 94 light-theme SVG icons |
+| [`dark/`](../../../src/sola/resources/icons/dark) | 94 generated dark-theme SVG icons |
+| [`manifest.json`](../../../src/sola/resources/icons/manifest.json) | Names, categories, theme directories, palettes, intrinsic size |
 | [`contact-sheet.svg`](contact-sheet.svg) | Light-theme visual index |
 | [`contact-sheet-dark.svg`](contact-sheet-dark.svg) | Dark-theme visual index |
 | [`update_sola_icons.py`](../../../tools/icons/update_sola_icons.py) | Maintenance script; does not redraw artwork |
@@ -67,7 +67,7 @@ Choose the directory from the active theme:
 ```python
 from PyQt6.QtCore import QSize
 from PyQt6.QtWidgets import QToolButton
-from sola_study_bible.ui.icon_loader import load_icon
+from sola.ui.icon_loader import load_icon
 
 button = QToolButton()
 button.setIcon(load_icon("bible", theme="light"))  # or theme="dark"

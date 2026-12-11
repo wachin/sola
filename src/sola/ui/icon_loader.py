@@ -2,12 +2,12 @@
 
 The icons live inside the package so they can be shipped with the application:
 
-    src/sola_study_bible/resources/icons/light/*.svg
-    src/sola_study_bible/resources/icons/dark/*.svg
+    src/sola/resources/icons/light/*.svg
+    src/sola/resources/icons/dark/*.svg
 
 Typical use:
 
-    from sola_study_bible.ui.icon_loader import load_icon
+    from sola.ui.icon_loader import load_icon
 
     button.setIcon(load_icon("bible", theme="light"))
     button.setIcon(load_icon("bible", theme="dark"))

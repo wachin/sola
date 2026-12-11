@@ -7,9 +7,9 @@ from pathlib import Path
 
 import pytest
 
-from sola_study_bible.data.bible import BibleRepository
-from sola_study_bible.data.discovery import ModuleRegistry
-from sola_study_bible.data.models import Module, ModuleKind, freeze_info
+from sola.data.bible import BibleRepository
+from sola.data.discovery import ModuleRegistry
+from sola.data.models import Module, ModuleKind, freeze_info
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 PUBLIC_MODULES = REPO_ROOT / "public_modules"

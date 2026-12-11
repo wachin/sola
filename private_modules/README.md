@@ -2,7 +2,7 @@
 
 This directory is the local mount point for a **private** repository of MyBible-format modules used for compatibility testing.
 
-Only this README is tracked by `sola-study-bible`. Everything else in this directory is ignored by Git. Never commit modules, generated caches, user data, or private settings here.
+Only this README is tracked by `sola`. Everything else in this directory is ignored by Git. Never commit modules, generated caches, user data, or private settings here.
 
 ## Why this exists
 
@@ -29,7 +29,7 @@ The test harness lives in the public repository at `tests/private_modules/`, not
 
 ```text
 private_modules/
-├── README.md                    tracked by sola-study-bible
+├── README.md                    tracked by sola
 └── <your-private-repo>/         ignored, local only
     ├── KJV+.SQLite3
     ├── Strong.dictionary.SQLite3

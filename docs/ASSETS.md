@@ -2,7 +2,7 @@
 
 ## Sola icon set (current)
 
-- **Runtime path:** `src/sola_study_bible/resources/icons/`
+- **Runtime path:** `src/sola/resources/icons/`
 - **Status:** current modern set, **94 icons** in two themes:
   - `light/` — light theme, 94 SVG icons.
   - `dark/` — generated dark theme, 94 SVG icons.
@@ -16,7 +16,7 @@
 - **Build:** `python3 tools/icons/update_sola_icons.py` updates intrinsic size, derives `dark/` from `light/`, and rebuilds metadata. It does not redraw artwork.
 - **Light preview:** `docs/assets/icons/contact-sheet.png`
 - **Dark preview:** `docs/assets/icons/contact-sheet-dark.png`
-- **Manifest:** `src/sola_study_bible/resources/icons/manifest.json`
+- **Manifest:** `src/sola/resources/icons/manifest.json`
 
 ### Provenance check
 

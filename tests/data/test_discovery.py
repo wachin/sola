@@ -8,14 +8,14 @@ from pathlib import Path
 
 import pytest
 
-from sola_study_bible.data.connection import connect_readonly
-from sola_study_bible.data.discovery import (
+from sola.data.connection import connect_readonly
+from sola.data.discovery import (
     ModuleRegistry,
     classify_module,
     is_runtime_artifact,
     module_abbreviation,
 )
-from sola_study_bible.data.models import ModuleKind
+from sola.data.models import ModuleKind
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 PUBLIC_MODULES = REPO_ROOT / "public_modules"

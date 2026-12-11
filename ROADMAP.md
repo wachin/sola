@@ -1,6 +1,6 @@
 # Sola Study Bible — Development Roadmap
 
-> Status snapshot: 2026-11-07. Only repository facts verified on disk are marked `[x]`. No application source exists yet, so no task is marked `[~]`.
+> Status snapshot: 2026-12-10. Only repository facts verified on disk are marked `[x]`. The read-only data layer exists; the PyQt6 UI is not yet implemented.
 
 ## Statuses
 
@@ -20,26 +20,26 @@ Task counts in this document refer to checklist lines with task IDs (`M0.1`, `M1
 
 ## Project summary
 
-Sola Study Bible is a Linux desktop Bible study application written in Python 3.11+ and PyQt6. It reproduces the core four-pane reading and study workflow — Bible, dictionary or Strong's lexicon, commentary, and Markdown notes — in a touch-first layout with no traditional menu bar. The project is licensed under the GNU General Public License v3.0 (GPLv3); the complete license text is in the repository root at [LICENSE](LICENSE), and all source, assets, and documentation must remain GPLv3-compatible. Copyrighted Bible modules are never redistributed: the application reads user-supplied modules from a configurable local directory at runtime.
+Sola Study Bible is a cross-platform desktop Bible study application written in Python 3.11+ and PyQt6, targeting Windows 10/11, macOS, and Linux as first-class platforms. It reproduces the core four-pane reading and study workflow — Bible, dictionary or Strong's lexicon, commentary, and Markdown notes — in a touch-first layout with no in-window menu bar on Windows/Linux and the native application menu on macOS. The project is licensed under the GNU General Public License v3.0 (GPLv3); the complete license text is in the repository root at [LICENSE](LICENSE), and all source, assets, and documentation must remain GPLv3-compatible. Copyrighted Bible modules are never redistributed: the application reads user-supplied modules from a configurable local directory at runtime.
 
 **Scope for the first public release**
 
-- Linux desktop (Debian/MX Linux first), Python 3.11+, PyQt6, standard-library `sqlite3`.
-- A four-pane workspace with nested `QSplitter` widgets, per-pane icon toolbars, and no `QMenuBar`.
+- Windows 10/11, macOS 12+, and Linux desktop, Python 3.11+, PyQt6, standard-library `sqlite3`.
+- A four-pane workspace with nested `QSplitter` widgets, per-pane icon toolbars, no in-window `QMenuBar` on Windows/Linux, and the native application menu on macOS.
 - Bible reading with embedded tags, Strong's numbers, footnotes, and cross-reference navigation.
 - Dictionary and Strong's lexicon lookup using the documented NF1/NF2 rules.
 - Commentary with verse and chapter-range matching and footnote mode.
 - A custom Markdown notes editor with preview.
 - Navigation history, search, bookmarks, and reading plans after the core reading experience is stable.
 - Day/night theming, font scaling, module selection, and a configurable module directory.
-- Debian packaging with a reproducible build and a GPLv3 compliance audit.
+- First-class packaging for Windows (portable ZIP plus signed installer), macOS (signed and notarized DMG), and Linux (`.deb` plus AppImage), with a GPLv3 compliance audit.
 
 **Out of scope for v0.1**
 
-- Windows, macOS, mobile, and web targets.
+- Mobile and web targets.
 - Accounts, cloud sync, and telemetry.
 - Bundling or redistributing copyrighted Bible modules.
-- A traditional desktop menu bar or MDI window chrome.
+- An in-window traditional menu bar on Windows/Linux, or MDI window chrome. macOS uses the required native application menu.
 - Full-text search across every installed module (v0.1 searches the active Bible translation).
 
 ## License and module-distribution policy
@@ -70,7 +70,8 @@ QSplitter(Qt.Vertical)                     outer splitter: top row / bottom row
 - All four panes are resizable in both axes: the outer splitter changes row heights, and each nested splitter changes column widths.
 - Handles are at least 12 px wide, with a visible hover and drag state. Panes have practical minimum sizes (about 320 px wide and 220 px high) so content never collapses to an unusable strip.
 - Splitter sizes and the last selected modules are persisted and restored. A reset-layout command lives in a pane overflow menu, not a menu bar.
-- The top-right pane header hosts the minimize, maximize/restore, and close controls, matching the mockup at [docs/design/GUI-sola-study-bible-1360x768-with-MarkTux.svg](docs/design/GUI-sola-study-bible-1360x768-with-MarkTux.svg). The main window has no OS title bar by default; a native-frame fallback is available in settings for desktops where frameless windows behave poorly.
+- On Windows and Linux, the top-right pane header hosts the minimize, maximize/restore, and close controls, matching the mockup at [docs/design/GUI-sola-1360x768-with-MarkTux.svg](docs/design/GUI-sola-1360x768-with-MarkTux.svg). The main window is frameless by default; a native-frame fallback is available where frameless move/resize behaves poorly.
+- On macOS, use the native title bar and traffic-light controls. Do not duplicate them in the pane header. The native application menu supplies About, Preferences, Hide, Quit, and standard Edit actions; study commands remain in the pane toolbars.
 - When the Commentary pane's content is collapsed, its header remains visible so the window controls never disappear.
 
 ### Pane anatomy and toolbar policy
@@ -87,7 +88,7 @@ PaneFrame
 └── content (QTextBrowser, Markdown editor, or picker)
 ```
 
-- There is no `QMenuBar`, no `QMainWindow.menuBar()` call, and no File/Edit/View menu. Every command is an icon button in the relevant pane header.
+- On Windows and Linux there is no in-window `QMenuBar`, no File/Edit/View menu, and every study command is an icon button in the relevant pane header. On macOS, the native application menu is required for standard app-level actions; it is not an in-window menu and must not replace the pane toolbars.
 - Secondary commands use a `QMenu` popup anchored to the `⋯` button. Popup menus are not a menu bar and are styled with large, touch-friendly rows.
 - Primary buttons use icon-only presentation with accessible names and tooltips. Text is reserved for module selectors and status labels.
 - Every pane owns its context: the Bible pane controls translation and passage; the dictionary pane controls lookup mode and dictionary; the commentary pane controls its module and follow state; the notes pane controls formatting and preview.
@@ -108,7 +109,7 @@ The dependency direction is UI → services → data/render/storage. A test asse
 ### Data and storage model
 
 - Modules are opened with `sqlite3.connect("file:<path>?mode=ro", uri=True)` and `PRAGMA query_only=ON`. They are never modified, vacuumed, or written to.
-- Application state lives in `$XDG_DATA_HOME/sola-study-bible/app.db`, falling back to `~/.local/share/sola-study-bible/app.db`. It is created on first run and uses WAL mode.
+- Application state lives in `QStandardPaths.AppDataLocation` so each platform uses its convention: `%APPDATA%\Sola` on Windows, `~/Library/Application Support/Sola` on macOS, and `$XDG_DATA_HOME/sola` or `~/.local/share/sola` on Linux. The database is created on first run and uses WAL mode.
 - The application database owns notes, bookmarks, reading progress, module metadata/cache, the derived reference cache, lookup indexes, and the search index. The schema is versioned with `PRAGMA user_version`; migrations back up the database first.
 - The derived reference cache stores per-book chapter counts and per-chapter verse counts. It is disposable and regenerated when a module's path, size, or modification time changes. It is never treated as a source of truth and never written beside the module.
 - One SQLite connection is used per thread. Writes go through the storage service and are serialized. Read-only module connections are created per worker thread.
@@ -153,10 +154,13 @@ Module link targets (`B:`, `S:`, `C:@`, and external URLs) are rewritten to thes
 
 ### Packaging target
 
-- Primary target: Debian 12+/MX Linux, Python 3.11+.
-- A PyInstaller one-directory build with the required Qt plugins is the reference desktop bundle; a Debian `.deb` is the primary system package. An AppImage is optional later.
-- The package ships a desktop entry, icon, AppStream metadata, `LICENSE`, and third-party notices. It ships no modules.
-- Builds run on the oldest supported Debian baseline to keep the glibc requirement low, and release artifacts carry SHA-256 checksums.
+- First-class targets: Windows 10/11 (x64, Python 3.11–3.12), macOS 12+ (Apple Silicon and Intel, Python 3.11–3.13), and Linux (x86_64, Debian/Ubuntu class, Python 3.11–3.14).
+- Use an onedir/standalone payload on every platform; never a self-extracting onefile executable.
+- Windows: build with Python 3.12, Nuitka `--standalone`, portable ZIP, and an Inno Setup or NSIS installer. Do not build Windows artifacts with Python 3.13 until the cap is lifted. Sign the payload and installer with Authenticode and an RFC 3161 timestamp. Record the measured Nuitka-versus-PyInstaller freezer decision.
+- macOS: build with Python 3.13, PyInstaller `-D`, a signed `.app`, hardened runtime, notarization, stapled ticket, and a DMG. Decide universal2 versus separate arm64/x86_64 artifacts before signing.
+- Linux: build portable artifacts with Python 3.13 for the glibc baseline, and validate a Python 3.14 build for new distributions; use PyInstaller onedir plus a `.deb` and AppImage. Build the AppImage on the oldest supported glibc baseline and ship a desktop entry, icon, AppStream metadata, `LICENSE`, and third-party notices.
+- Every release artifact carries SHA-256 checksums, a QA record naming the OS version and architecture, and no Bible modules.
+- Build on native runners; do not cross-compile the Windows or macOS artifact on Linux. See [docs/PLATFORMS.md](docs/PLATFORMS.md) for the platform matrix and conventions.
 
 ## Milestones
 
@@ -187,21 +191,21 @@ Module link targets (`B:`, `S:`, `C:@`, and external URLs) are rewritten to thes
 - [x] **M0.1** Repository is initialized and contains the full GPLv3 license text at `LICENSE`.
 - [x] **M0.2** `README.md` exists with the project name and a one-line description.
 - [x] **M0.3** MyBible format documentation ([MyBible Modules Format](<docs/reference/mybible/MyBible Modules Format.md>)), the [user guide PDF](<docs/reference/mybible/MyBible Guidebook by DanielVanLeeuwen v2.pdf>), and supplementary help PDFs are present under `docs/reference/mybible/`.
-- [x] **M0.4** The four-pane GUI mockup is present at `docs/design/GUI-sola-study-bible-1360x768-with-MarkTux.svg` (1360 × 768).
+- [x] **M0.4** The four-pane GUI mockup is present at `docs/design/GUI-sola-1360x768-with-MarkTux.svg` (1360 × 768).
 - [x] **M0.5** Public sample modules are present at `public_modules/KJV1611.SQLite3` (31,102 verses, `books_all` table) and `public_modules/KJV+.SQLite3` (31,102 verses, `books` table, `strong_numbers=true`).
 - [ ] **M0.6** Write `docs/SPEC.md`: module suffixes, INFO keys, table schemas including optional-column variations, supported tags, link grammar, NF1/NF2/NF0 rules, and commentary range semantics.
-- [ ] **M0.7** Update `README.md` for Python 3.11+, PyQt6, GPLv3, the module-directory policy, setup, run, and test commands. The current badge still says Python 3.8+.
-- [ ] **M0.8** Add `pyproject.toml` with project metadata, the chosen GPLv3 SPDX license expression, dependencies (`PyQt6`, `markdown`), and dev dependencies (`pytest`, `pytest-qt`, `ruff`); pin exact versions in `constraints.txt`.
+- [ ] **M0.7** Finish the `README.md` release walkthrough for Python 3.11+, PyQt6, GPLv3, the module-directory policy, setup, run, and test commands. The badges, install steps, and checks are current; the run command waits for the application entry point.
+- [ ] **M0.8** Finish dependency locking: `pyproject.toml` exists with project metadata, GPL-3.0-only, PyQt6, `markdown`, and dev dependencies; add exact pins in `constraints.txt` and verify them on all three platforms.
 - [ ] **M0.9** Adopt the chosen GPLv3 SPDX header for source files and add `CONTRIBUTING.md` with the licensing and asset-provenance rules.
 - [ ] **M0.10** Harden `.gitignore` for the app database, caches, build outputs, and virtual environments; add `scripts/audit_repo.py` to fail if a non-public module database is tracked.
-- [ ] **M0.11** Add Debian-based CI that runs `ruff`, `pytest`, and the repository audit on every push and pull request.
-- [ ] **M0.12** Write ADR-0001 covering the rendering engine choice (QTextBrowser vs optional QtWebEngine), application-data location, and the frameless-window fallback.
+- [~] **M0.11** Add cross-platform CI on Ubuntu, Windows, and macOS that runs `ruff`, `pytest`, and the repository audit on every push and pull request. The test matrix exists; the repository audit is still pending.
+- [ ] **M0.12** Write ADR-0001 covering the rendering engine choice (QTextBrowser vs optional QtWebEngine), the platform-aware application-data location, the Windows/Linux frameless fallback, and the macOS native-chrome/menu exception.
 
 #### Verification
 
 | Task(s) | How it is validated |
 | --- | --- |
-| M0.1–M0.5 | Re-run `git ls-files`, `head -n 1 LICENSE`, `file docs/design/GUI-sola-study-bible-1360x768-with-MarkTux.svg`, and `sqlite3` counts for both sample modules; results match the task text. |
+| M0.1–M0.5 | Re-run `git ls-files`, `head -n 1 LICENSE`, `file docs/design/GUI-sola-1360x768-with-MarkTux.svg`, and `sqlite3` counts for both sample modules; results match the task text. |
 | M0.6 | Review `docs/SPEC.md` against the format documentation: every module suffix, every supported tag, the link grammar, the NF rules, and the commentary range cases are present and unambiguous. |
 | M0.7 | Follow the README from a clean shell: create a venv, install, run the app entry point, and run the test command. The Python 3.11+ requirement is stated and enforced. |
 | M0.8 | `python -m pip install -e ".[dev]"` in a fresh venv; `pip check` passes; importing `PyQt6`, `markdown`, and `pytest` works. |
@@ -225,7 +229,7 @@ Module link targets (`B:`, `S:`, `C:@`, and external URLs) are rewritten to thes
 - [ ] **M1.3** Implement `sola/data/info.py`: case-insensitive INFO access, a documented duplicate-key policy (last row wins with a warning), strict boolean parsing with defaults, raw-value retention, and typed accessors per module type.
 - [ ] **M1.4** Implement a module registry keyed by resolved path, modification time, and size; refresh adds, removes, and reclassifies modules deterministically; duplicate abbreviations are disambiguated by filename and surfaced in the UI.
 - [ ] **M1.5** Implement `sola/data/bible.py`: prefer `books_all`, fall back to `books`; use `title`, then `long_name`; sort by `sorting_order` when present; expose books, chapters, verse ranges, last chapter/verse, and empty-verse records.
-- [ ] **M1.6** Create the application database in `sola/storage/db.py`: XDG path, WAL, foreign keys, busy timeout, `PRAGMA user_version`, and a migration runner; add module-metadata and reference-cache tables, then build the derived reference cache (per-book chapter counts and per-chapter verse counts) keyed by module identity and rebuilt in the background when a module changes. Deleting the cache must regenerate it without touching module files.
+- [ ] **M1.6** Create the application database in `sola/storage/db.py`: platform-aware `QStandardPaths.AppDataLocation` path, WAL, foreign keys, busy timeout, `PRAGMA user_version`, and a migration runner; add module-metadata and reference-cache tables, then build the derived reference cache (per-book chapter counts and per-chapter verse counts) keyed by module identity and rebuilt in the background when a module changes. Deleting the cache must regenerate it without touching module files.
 - [ ] **M1.7** Add a typed error model (`ModuleError`, `SchemaError`, `LookupError`) and structured logging; every error maps to a user-readable message, and no traceback is shown in the UI.
 - [ ] **M1.8** Add SQLite fixture builders for every module type, including optional-column variants for commentaries and subheadings; use the public sample modules for integration tests; read private modules only through an environment variable and skip those tests when absent.
 - [ ] **M1.9** Add benchmarks: scan 100 modules in under 200 ms, query a chapter in under 20 ms, and build the reference cache for 31k verses in under 2 s on the reference machine.
@@ -240,7 +244,7 @@ Module link targets (`B:`, `S:`, `C:@`, and external URLs) are rewritten to thes
 | M1.3 | Unit tests cover missing keys, duplicate keys, `true`/`False`/garbage booleans, defaults, and raw-value preservation. |
 | M1.4 | Touch a module and assert INFO is re-read; delete one and assert it disappears; rename one and assert the abbreviation changes; duplicate-name handling is deterministic. |
 | M1.5 | KJV1611 (`books_all`) and KJV+ (`books`) both list 66 books and 31,102 verses; chapter queries return contiguous verses; empty-text verses remain addressable. |
-| M1.6 | The database is created at the XDG path with WAL and a schema version; cached counts equal direct SQL counts; changing a module's mtime invalidates the cache; deleting the cache rebuilds it; module files are unchanged. |
+| M1.6 | The database is created at the platform-appropriate app-data path with WAL and a schema version; cached counts equal direct SQL counts; changing a module's mtime invalidates the cache; deleting the cache rebuilds it; module files are unchanged. |
 | M1.7 | Every error path has a test and a message; a UI smoke test confirms no traceback text is displayed. |
 | M1.8 | `pytest tests/data -q` passes with no private files present; the optional integration run is documented. |
 | M1.9 | `python -m tests.benchmarks.data` reports timings within the stated thresholds and writes a machine-readable result. |
@@ -257,14 +261,14 @@ Module link targets (`B:`, `S:`, `C:@`, and external URLs) are rewritten to thes
 #### Checklist
 
 - [ ] **M2.1** Implement `sola/__main__.py`: Python 3.11+ check, `QApplication` metadata, high-DPI rounding policy, Qt version logging, `--module-dir`, `--version`, and `--help`.
-- [ ] **M2.2** Implement the main window with no `QMenuBar` and no `menuBar()` call; all commands live in pane headers. A test fails if a `QMenuBar` is instantiated anywhere in the window.
+- [ ] **M2.2** Implement the main window with no in-window `QMenuBar` and no in-window File/Edit/View menu on Windows/Linux; all commands live in pane headers. On macOS, install the minimal native application menu (About, Preferences, Hide, Quit, standard Edit) and no duplicate window controls. The test asserts the platform-specific rule.
 - [ ] **M2.3** Implement `Workspace` using an outer vertical `QSplitter` and two nested horizontal `QSplitter` rows; set 12 px handles, minimum pane sizes, stretch factors, and non-collapsible content.
 - [ ] **M2.4** Implement `PaneFrame` and `PaneHeader`: module selector, icon actions, `⋯` overflow, 44 × 44 px minimum buttons, 24 px icons, accessible names, and tooltips.
 - [ ] **M2.5** Implement the frameless shell with window controls in the top-right pane header: drag via `startSystemMove`, double-click maximize, edge resizing via `startSystemResize`, and a native-frame fallback setting.
 - [ ] **M2.6** Persist splitter state and sizes in `QSettings`; validate restored values; add a reset-layout action to the overflow menu.
 - [ ] **M2.7** Add four placeholder panes with titles and empty states; reserve the `MarkdownEditorHost` insertion point in the notes pane without implementing the editor yet.
 - [ ] **M2.8** Create an original or GPL-compatible SVG icon set, tint it from the active palette, and record provenance in `docs/ASSETS.md`.
-- [ ] **M2.9** Add a pytest-qt offscreen shell test: four panes, three workspace-level splitters, no `QMenuBar`, minimum button sizes, splitter restore, and reset layout. Identify workspace splitters by object name so the notes editor can add an inner splitter later.
+- [ ] **M2.9** Add a pytest-qt offscreen shell test: four panes, three workspace-level splitters, platform-specific menu assertions, minimum button sizes, splitter restore, and reset layout. Identify workspace splitters by object name so the notes editor can add an inner splitter later.
 - [ ] **M2.10** Perform visual QA at 1456 × 1064 and 1920 × 1080 against the mockup; record intentional deviations in `docs/ui/LAYOUT.md`.
 
 #### Verification
@@ -272,7 +276,7 @@ Module link targets (`B:`, `S:`, `C:@`, and external URLs) are rewritten to thes
 | Task(s) | How it is validated |
 | --- | --- |
 | M2.1 | `python -m sola --version` and `--help` work without opening a window; the app opens with a valid module directory; Qt version is logged. |
-| M2.2 | `window.findChildren(QMenuBar) == []`; a source scan finds no `menuBar()` call; no File/Edit/View actions exist. |
+| M2.2 | On Windows/Linux, `window.findChildren(QMenuBar) == []` and no File/Edit/View actions exist. On macOS, the native application menu exposes the required app-level actions and the pane header has no traffic-light duplicates. |
 | M2.3 | Assert three named workspace-level splitters and four panes; drag both axes with `QTest` and assert non-zero pane sizes; minimum sizes hold at 1366 × 768. |
 | M2.4 | Button-size audit asserts at least 44 × 44 px; every icon button has an accessible name and tooltip; tab order follows the visual order. |
 | M2.5 | X11 and Wayland smoke tests: drag, maximize, restore, resize, and close; the native-frame fallback renders correctly. |
@@ -514,41 +518,41 @@ Module link targets (`B:`, `S:`, `C:@`, and external URLs) are rewritten to thes
 
 ### M9 — Packaging, documentation, and release
 
-**Goal:** produce a clean, installable, GPLv3-compliant binary release that bundles no Bible modules.
+**Goal:** produce clean, installable, GPLv3-compliant binaries for Windows 10/11, macOS, and Linux that bundle no Bible modules.
 
 #### Checklist
 
-- [ ] **M9.1** Lock dependencies with exact versions and hashes in `requirements.lock`; test Python 3.11, 3.12, and 3.13; record the supported PyQt6 and `markdown` versions.
-- [ ] **M9.2** Build the PyInstaller one-directory bundle with a spec file covering hidden imports, Qt platform/imageformat/style plugins, and excludes; decide and record whether Nuitka remains an alternative.
-- [ ] **M9.3** Build the Debian package: `debian/control`, `rules`, `.install`, desktop entry, icon, and dependencies; test install, upgrade, and removal on a clean system.
-- [ ] **M9.4** Add AppStream metadata and a desktop entry with id, name, summary, the chosen GPLv3 identifier, screenshots, and release notes; validate with `appstreamcli` and `desktop-file-validate`.
-- [ ] **M9.5** Implement `scripts/audit_release.py`: fail on any module database or bundle archive in a binary release staging tree; for source archives, allow only the documented public samples; reject caches, private paths, and test fixtures. Audit the git history for proprietary modules.
-- [ ] **M9.6** Complete the GPLv3 compliance package: `LICENSE` in source and binary artifacts, a source-offer or source link, third-party notices for PyQt6/Qt/`markdown`/icons, and an asset-license audit.
-- [ ] **M9.7** Write the user guide: install, first run and module directory, module types, Bible/dictionary/commentary use, notes, search, bookmarks, plans, themes, shortcuts, backup, and troubleshooting.
-- [ ] **M9.8** Write developer documentation: architecture, data model, module parsing, test strategy, release process, and an ADR index.
-- [ ] **M9.9** Set version 0.1.0, add `CHANGELOG.md`, define the release checklist, and create the git tag.
-- [ ] **M9.10** Add the CI release job: tag-triggered build, SHA-256 checksums, artifacts, and optional provenance attestation; no secrets in logs.
-- [ ] **M9.11** Run clean-VM QA on Debian 12 and MX Linux: install, launch, open public modules, exercise every pane, test touch and keyboard, uninstall, and record results.
+- [ ] **M9.1** Lock dependencies with exact versions and hashes in `requirements.lock`; test Python 3.11–3.14 on Linux, 3.11–3.13 on macOS, and 3.11–3.12 on Windows; record the supported PyQt6 and `markdown` versions. Windows 3.13/3.14 stay out of support until the compatibility pass is complete.
+- [ ] **M9.2** Record the freezer/layout decision in an ADR: onedir/standalone on every platform, Nuitka standalone for Windows (measured against PyInstaller), PyInstaller `-D` for macOS and Linux. Never ship onefile.
+- [ ] **M9.3** Build the Windows payload and installer with Python 3.12: Nuitka `--standalone`, PE version metadata, portable ZIP, and an Inno Setup or NSIS `setup.exe`; sign both payload and installer with Authenticode and an RFC 3161 timestamp; test on clean Windows 10 and Windows 11 VMs.
+- [ ] **M9.4** Build the macOS app and DMG: PyInstaller `-D`, choose universal2 or separate arm64/x86_64 artifacts before signing, add hardened-runtime entitlements, codesign inside-out, notarize, staple the ticket, and package with `ditto`/`hdiutil`; test on clean macOS 12+ Intel and Apple Silicon machines.
+- [ ] **M9.5** Build the Linux artifacts: `.deb` with `debian/control`, `rules`, `.install`, desktop entry, icon, and dependencies; AppImage on the oldest supported glibc baseline; record whether the `.deb` uses native distro Qt or a bundled runtime; validate with `appstreamcli` and `desktop-file-validate`.
+- [ ] **M9.6** Implement `scripts/audit_release.py`: fail on any module database or bundle archive in a binary staging tree; for source archives, allow only the documented public samples; reject caches, private paths, and test fixtures. Audit the git history for proprietary modules.
+- [ ] **M9.7** Complete the GPLv3 compliance package: `LICENSE` in source and every binary artifact, a source offer or source link, third-party notices for PyQt6/Qt/`markdown`/icons, and an asset-license audit.
+- [ ] **M9.8** Write the platform user guide: Windows portable/installer, macOS DMG and Gatekeeper behavior, Linux `.deb`/AppImage, first run and module directory, module types, Bible/dictionary/commentary use, notes, search, bookmarks, plans, themes, shortcuts, backup, uninstall, and troubleshooting.
+- [ ] **M9.9** Write developer documentation: architecture, data model, module parsing, test strategy, per-platform build and signing process, release process, and an ADR index.
+- [ ] **M9.10** Set version 0.1.0, add `CHANGELOG.md`, define the release checklist, and create the git tag.
+- [ ] **M9.11** Add the tag-triggered CI release matrix: one native job per artifact (Windows, macOS, Linux), no cross-compilation, artifact upload/download between jobs, SHA-256 checksums, optional provenance attestation, and a release job that fails if any expected platform artifact is missing.
+- [ ] **M9.12** Run clean-machine QA on Windows 10/11 with Python 3.12, macOS 12+ with Python 3.13 (Intel and Apple Silicon), Debian 12, and Ubuntu 22.04/24.04 with Python 3.13 and 3.14: install, launch, open public modules, exercise every pane, test touch/keyboard/Retina/high-DPI, switch themes, uninstall, and confirm user data is preserved.
 
 #### Verification
 
 | Task(s) | How it is validated |
 | --- | --- |
-| M9.1 | Fresh venv installs from the lock file with hashes; `pip check` passes; all three Python versions pass the test suite. |
-| M9.2 | The built bundle launches on a clean Debian VM; Qt platform and image plugins load; `--version` matches the package version. |
-| M9.3 | `dpkg -i` installs cleanly; the desktop entry launches the app; upgrading preserves user data; `dpkg -r` removes the package without deleting notes. |
-| M9.4 | `appstreamcli validate` and `desktop-file-validate` exit 0; metadata fields match the release. |
-| M9.5 | Audit exits 0 on the release tree and fails when a fixture module is added; the binary artifact listing contains zero module files (`.SQLite3` and `.bundle.zip`), while the source archive contains only allowlisted public samples with recorded provenance. |
-| M9.6 | License audit checklist is complete; every third-party component has a compatible license and notice; source availability is documented. |
-| M9.7 | A new user follows the guide from install to notes on a clean VM without developer help; screenshots match the current UI. |
-| M9.8 | A new contributor can set up, run tests, and build the package using only the docs. |
-| M9.9 | Changelog and version are consistent across `pyproject.toml`, the desktop file, AppStream, and the tag. |
-| M9.10 | The release workflow produces the expected artifacts and checksums; a re-run is reproducible within documented limits. |
-| M9.11 | QA record is signed; no blocker bugs remain; known issues are documented in the release notes. |
+| M9.1 | Fresh venv installs from the lock file with hashes on all three OSes; `pip check` passes; Windows passes on 3.11/3.12, Linux on 3.11–3.14, and macOS on 3.11–3.13. |
+| M9.2 | The ADR records the freezer, payload layout, and rejected alternatives; no release artifact is onefile; the Windows decision is backed by a measured comparison. |
+| M9.3 | The Python 3.12-built portable ZIP and `setup.exe` launch on clean Windows 10 and 11 VMs; PE metadata and Authenticode signatures verify; SmartScreen/AV results are recorded without claiming a guarantee. |
+| M9.4 | `codesign --verify --deep --strict` and `spctl --assess` pass; `stapler validate` passes; the DMG mounts and launches on clean Intel and Apple Silicon machines; no quarantine crash. |
+| M9.5 | `dpkg -i` installs cleanly; the desktop entry launches the app; upgrade preserves user data; AppImage runs on the glibc floor; `appstreamcli validate` and `desktop-file-validate` exit 0. |
+| M9.6 | Audit exits 0 on the release tree and fails when a fixture module is added; binary listings contain zero `.SQLite3`/`.bundle.zip` files; source archives contain only allowlisted samples with provenance. |
+| M9.7 | License audit checklist is complete; every third-party component has a compatible license and notice; source availability is documented for each binary. |
+| M9.8 | A new user follows the guide from install to notes on each platform without developer help; screenshots match the current UI. |
+| M9.9 | A new contributor can set up, test, build, and sign using only the docs; every platform has a reproducible command sequence. |
+| M9.10 | Changelog and version are consistent across `pyproject.toml`, Windows PE metadata, the macOS bundle, the Linux desktop file/AppStream, and the tag. |
+| M9.11 | The release workflow produces the expected Windows, macOS, and Linux artifacts plus checksums; missing artifacts fail the job; a re-run is reproducible within documented limits. |
+| M9.12 | QA records are signed; no blocker bugs remain; known platform issues are documented in the release notes. |
 
-**Exit criteria:** a clean Debian/MX system installs the package, runs the app, loads user modules, and passes the release audit with no bundled modules.
-
----
+**Exit criteria:** clean Windows 10/11, macOS 12+, and Linux machines install the app, run it, load user modules, and pass the release audit with no bundled modules.
 
 ### M10 — Post-1.0 backlog
 
@@ -595,13 +599,18 @@ Module link targets (`B:`, `S:`, `C:@`, and external URLs) are rewritten to thes
 | Large modules make initial indexing or search slow. | Medium | Background workers, incremental indexes, B-tree indexes, atomic swaps, progress/cancel, and benchmarks with the 31k-verse samples and a 14k-topic dictionary. |
 | Proprietary modules or unverified sample provenance leak into a release. | High | Read-only runtime loading, `.gitignore` rules, a release audit that rejects every module database, and a documented provenance check for `public_modules/` samples. |
 | A dependency or asset is not GPLv3-compatible. | High | License inventory, SPDX headers, `reuse`-style checks, and a release gate for third-party notices. |
-| Frameless windows behave poorly on some Wayland/GNOME configurations. | Medium | Test X11 and Wayland; use `startSystemMove`/`startSystemResize`; ship a native-frame fallback and document it. |
+| Frameless windows behave poorly on some Windows/Linux configurations, while macOS expects native chrome. | Medium | Use native chrome on macOS; test X11, Wayland, and Windows high-DPI; use `startSystemMove`/`startSystemResize`; ship a native-frame fallback and document it. |
 | Touch scrolling conflicts with text selection and inline-link taps. | Medium | `QScroller`, tap/drag thresholds, long-press for selection, generous line height for links, and a manual touchscreen checklist. |
 | SQLite read-only opens fail because of WAL/journal sidecars or file locks. | Medium | Read-only URI mode, sidecar detection, clear errors, and an optional snapshot-copy path for stubborn files; never write to the module directory. |
 | NF1/NF2 language rules are subtle and easy to get wrong. | High | Golden vectors for Greek, Hebrew, Russian, and accented Latin; data-driven `WORDS_PROCESSING`; isolate rules in one module. |
 | Commentary range semantics around null end fields are ambiguous in real modules. | Medium | One normalization function, a boundary matrix, and fixtures that include missing optional columns. |
-| Removing the menu bar hurts discoverability and accessibility. | Medium | Contextual icon toolbars, tooltips, accessible names, keyboard shortcuts, and an overflow menu that never hides primary actions. |
+| Removing the in-window menu bar hurts discoverability and accessibility, while macOS requires a native application menu. | Medium | Contextual icon toolbars, tooltips, accessible names, keyboard shortcuts, and an overflow menu that never hides primary actions; provide the required macOS native menu without duplicating window controls. |
 | Search depends on FTS5 being compiled into the runtime SQLite. | Medium | Capability check at startup with a `LIKE` fallback and a benchmark for both paths. |
+| Windows code signing and SmartScreen reputation are not automatic, and an unsigned installer may be flagged. | High | Authenticode-sign the payload and installer with a timestamp, publish checksums, measure AV results, and document SmartScreen behavior instead of promising a clean result. |
+| Python 3.13+ has shown compatibility problems on Windows in other projects, even though Linux/macOS are fine. | High | Cap Windows support at Python 3.12, enforce it with `require_supported_python()`, test Windows 3.11/3.12 in CI, and require a dedicated Windows compatibility pass before lifting the cap. |
+| New Linux distributions ship Python 3.14; a build that only targets 3.13 may not install or run there. | Medium | Test Linux 3.14 in CI, validate a 3.14 build on a new-distro VM, and record whether the `.deb` uses native Python/Qt or a bundled runtime. |
+| macOS notarization, hardened runtime, and universal2/architecture choices can block a release. | High | Decide the architecture plan before signing, sign inside-out, notarize and staple the DMG, and test on clean Intel and Apple Silicon machines. |
+| Platform-specific UI conventions diverge from the uniform four-pane mockup. | Medium | Keep one workspace model, but allow native macOS chrome/menu and native file dialogs; test each platform’s window and menu behavior. |
 | Notes data-model choices become hard to migrate. | Medium | Decide the binding model in M0/M6, version the schema, back up before migration, and test upgrades. |
 | Reading-plan "today" depends on user time zone and start date. | Low–medium | Store an explicit start date and plan day; use local time consistently; document behavior and test with a fake clock. |
 | Bundle ZIP import can escape the target directory. | High (post-1.0) | Reject traversal and symlinks, enforce size and count limits, extract into a staging directory, and never execute bundled content. |
@@ -620,11 +629,17 @@ Module link targets (`B:`, `S:`, `C:@`, and external URLs) are rewritten to thes
 10. **Search semantics:** should search ignore accents and diacritics by default, and should results rank by relevance or canonical order?
 11. **Reading-plan start:** does "today" start when the user first opens the plan, on a user-chosen date, or on the calendar day of the first reading?
 12. **Notes sync:** is external sync out of scope permanently, or should the notes store be designed for a future folder-based sync from the start?
+13. **Windows baseline:** is Windows 10 22H2 the minimum, and is Windows on ARM a v1 target or a later artifact?
+14. **macOS baseline and architectures:** is macOS 12 the minimum, and do we ship universal2 or separate arm64/x86_64 builds?
+15. **macOS chrome:** is the native title bar plus native application menu accepted as the macOS design, with no custom traffic lights?
+16. **Linux package model:** does the `.deb` use native distro Qt (smaller, distro security updates) or a bundled runtime (predictable across derivatives)?
+17. **Signing identities:** who owns the Windows Authenticode certificate and the Apple Developer ID, and how are they stored for CI?
+18. **Windows Python upgrade:** what evidence (PyQt6 wheel, Qt plugins, file dialogs, packaging, signing, clean install/upgrade) is required before lifting the Windows cap to Python 3.13 or 3.14?
 
 ### Assumptions to validate early
 
 - The public sample modules remain usable as development fixtures and are not modified by the application.
 - Module files are static during a session; the app can cache schema and counts safely and invalidate on path, size, or mtime changes.
-- The primary user has a large touchscreen and a keyboard; both input paths must remain first-class.
+- The primary user may have a touchscreen, a trackpad, and a keyboard; all input paths must remain first-class, with platform-native expectations on macOS and Windows.
 - A single-process desktop app with background workers is sufficient; no server component is needed.
-- The application database can live in the XDG data directory and be backed up independently of the modules.
+- The application database can live in the platform app-data directory and be backed up independently of the modules.

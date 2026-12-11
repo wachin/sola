@@ -33,7 +33,7 @@ from xml.sax.saxutils import escape
 
 HERE = Path(__file__).resolve().parent
 REPO_ROOT = HERE.parents[1]
-OUT = REPO_ROOT / "src" / "sola_study_bible" / "resources" / "icons"
+OUT = REPO_ROOT / "src" / "sola" / "resources" / "icons"
 LIGHT_DIR = OUT / "light"
 DARK_DIR = OUT / "dark"
 DOCS_DIR = REPO_ROOT / "docs" / "assets" / "icons"

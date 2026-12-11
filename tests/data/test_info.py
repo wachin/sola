@@ -8,8 +8,8 @@ from pathlib import Path
 
 import pytest
 
-from sola_study_bible.data.connection import connect_readonly
-from sola_study_bible.data.info import parse_bool, read_info
+from sola.data.connection import connect_readonly
+from sola.data.info import parse_bool, read_info
 
 
 def test_duplicate_info_last_value_wins(tmp_path: Path) -> None:

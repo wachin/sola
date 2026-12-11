@@ -3,7 +3,7 @@ requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "sola-study-bible"
+name = "sola"
 version = "0.1.0"
 description = "A desktop Bible study application for MyBible modules"
 readme = "README.md"
@@ -30,7 +30,7 @@ dev = [
 where = ["src"]
 
 [tool.setuptools.package-data]
-sola_study_bible = [
+sola = [
   "resources/icons/light/*.svg",
   "resources/icons/dark/*.svg",
   "resources/icons/manifest.json",

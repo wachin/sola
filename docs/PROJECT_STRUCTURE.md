@@ -5,14 +5,15 @@ This is the target structure for Sola Study Bible. The application uses a Python
 root.
 
 ```text
-sola-study-bible/
+sola/
 ├── .github/
 │   └── workflows/tests.yml
 ├── src/
-│   └── sola_study_bible/
+│   └── sola/
 │       ├── __init__.py
-│       ├── __main__.py              # python -m sola_study_bible
+│       ├── __main__.py              # python -m sola
 │       ├── app.py                   # QApplication bootstrap
+│       ├── compat.py                # platform/Python support policy
 │       ├── config.py
 │       ├── data/                    # SQLite/module parsing; no Qt imports
 │       │   ├── discovery.py
@@ -63,6 +64,7 @@ sola-study-bible/
 ├── docs/
 │   ├── PROJECT_STRUCTURE.md
 │   ├── ASSETS.md
+│   ├── PLATFORMS.md
 │   ├── why-sola/                    # project rationale and its images
 │   ├── assets/
 │   │   ├── icons/                   # contact sheets and icon documentation
@@ -74,9 +76,9 @@ sola-study-bible/
 │   └── icons/
 │       └── update_sola_icons.py     # derives dark theme and metadata
 ├── packaging/
-│   ├── pyinstaller/
-│   ├── debian/
-│   └── appimage/
+│   ├── windows/                     # Nuitka payload, ZIP, installer
+│   ├── macos/                       # .app, signing, notarization, DMG
+│   └── linux/                       # .deb and AppImage
 ├── public_modules/                  # public sample modules for development
 ├── private_modules/                 # ignored; local private corpus
 ├── pyproject.toml
@@ -91,7 +93,7 @@ sola-study-bible/
 
 - `src/` prevents accidental imports from the repository root and makes the
   installed package behave like the development tree.
-- `src/sola_study_bible/resources/` is **package data**. The light and dark SVG
+- `src/sola/resources/` is **package data**. The light and dark SVG
   sets ship with the application; they are not loaded from a repository-relative
   `resources/` directory at runtime.
 - `docs/` contains previews, screenshots, design material, and reference PDFs.
@@ -106,11 +108,11 @@ sola-study-bible/
 
 ## Runtime icon loading
 
-The icon loader lives at `src/sola_study_bible/ui/icon_loader.py` and resolves
+The icon loader lives at `src/sola/ui/icon_loader.py` and resolves
 icons relative to the package:
 
 ```python
-from sola_study_bible.ui.icon_loader import load_icon
+from sola.ui.icon_loader import load_icon
 
 button.setIcon(load_icon("bible", theme="dark"))
 ```
@@ -118,8 +120,8 @@ button.setIcon(load_icon("bible", theme="dark"))
 The SVG files stay under:
 
 ```text
-src/sola_study_bible/resources/icons/light/
-src/sola_study_bible/resources/icons/dark/
+src/sola/resources/icons/light/
+src/sola/resources/icons/dark/
 ```
 
 When the project gets its `pyproject.toml`, package data should be declared so
@@ -130,7 +132,7 @@ the SVGs and manifest are installed with the package:
 where = ["src"]
 
 [tool.setuptools.package-data]
-sola_study_bible = [
+sola = [
     "resources/icons/light/*.svg",
     "resources/icons/dark/*.svg",
     "resources/icons/manifest.json",
@@ -141,12 +143,12 @@ sola_study_bible = [
 
 Done:
 
-- `src/sola_study_bible/` package root created.
-- Icon set moved to `src/sola_study_bible/resources/icons/{light,dark}`.
+- `src/sola/` package root created.
+- Icon set moved to `src/sola/resources/icons/{light,dark}`.
 - `manifest.json` moved into the package resources.
 - Icon previews and documentation moved to `docs/assets/icons/`.
 - Icon generator moved to `tools/icons/update_sola_icons.py`.
-- `icon_loader.py` moved into `src/sola_study_bible/ui/`.
+- `icon_loader.py` moved into `src/sola/ui/`.
 - MyBible reference documents moved to `docs/reference/mybible/`.
 - GUI mockups moved to `docs/design/`.
 - Reference screenshots moved to `docs/assets/screenshots/`.
@@ -156,7 +158,7 @@ Done:
 
 Still to migrate or create:
 
-- `src/sola_study_bible/__main__.py`, `app.py`, and the PyQt6 UI modules.
+- `src/sola/__main__.py`, `app.py`, and the PyQt6 UI modules.
 - Remaining data modules: `dictionary.py`, `commentary.py`, `plan.py`, and
   `normalization.py`.
 - Create the `tests/unit/{data,render,services,ui}` layout and move existing
